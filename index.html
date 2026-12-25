@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HS Collection — Premium Fashion & Bedding in Pakistan</title>
+<meta name="description" content="HS Collection: premium bedding, women's stitched & unstitched clothing, men's clothing, unisex and kids fashion in Pakistan. Cash on Delivery, JazzCash, Easypaisa. Order on WhatsApp 03219668270.">
+<meta property="og:title" content="HS Collection — Style Your Life, Comfort Your Home">
+<meta property="og:description" content="Premium bedding & fashion for women, men and kids. Delivery across Pakistan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231a1512'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%23c9a45c' font-family='Georgia'>HS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6ef;--beige:#efe6d8;--sand:#e3d5bd;--gold:#c9a45c;--gold2:#a9823f;--black:#1a1512;--ink:#2b241e;--muted:#7a6f62;--white:#fff;--line:#e8ddcb;--red:#b3402e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.55}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.announce{background:var(--black);color:#f3e9d6;text-align:center;font-size:12.5px;letter-spacing:.06em;padding:8px 12px}
+.announce b{color:var(--gold)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.96);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(250,246,239,.78);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 6px 24px rgba(26,21,18,.08)}
+.hbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:44px;height:44px;background:var(--black);color:var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:700;font-size:19px;border:1px solid var(--gold)}
+.logo-name{font-family:"Playfair Display",serif;font-size:23px;font-weight:700;letter-spacing:.02em;line-height:1}
+.logo-sub{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2)}
+nav.main{display:flex;gap:22px;margin-left:auto;font-size:13.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+nav.main a{padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--gold2);border-color:var(--gold)}
+.hicons{display:flex;gap:6px;margin-left:auto}
+nav.main+.hicons{margin-left:8px}
+.iconbtn{position:relative;width:42px;height:42px;border:1px solid var(--line);background:var(--white);display:grid;place-items:center;font-size:18px}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold2)}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:20px;display:grid;place-items:center;padding:0 5px}
+.burger{display:none}
+.catbar{background:var(--black);color:#f3e9d6;overflow-x:auto;scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.catbar .wrap{display:flex;gap:4px}
+.catbar button{background:none;border:0;color:inherit;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:11px 14px;white-space:nowrap;border-bottom:3px solid transparent}
+.catbar button:hover,.catbar button.active{color:var(--gold);border-color:var(--gold)}
+.hero{position:relative;min-height:520px;display:flex;align-items:center;background:url('img/hero.jpg') center right/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,246,239,.96) 0%,rgba(250,246,239,.75) 42%,rgba(250,246,239,0) 68%)}
+.hero-in{position:relative;max-width:560px;padding:70px 0}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11.5px;color:var(--gold2);font-weight:600}
+.hero h1{font-size:clamp(38px,6vw,62px);line-height:1.08;margin:14px 0;color:var(--black)}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{color:var(--muted);max-width:460px;margin-bottom:26px}
+.btn{display:inline-block;background:var(--black);color:#f7efdd;border:1px solid var(--black);padding:14px 30px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--black)}
+.btn.ghost:hover{background:var(--black);color:#f7efdd}
+.btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
+.btn.block{width:100%;text-align:center}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--white)}
+.trust div{padding:16px;text-align:center;font-size:13px;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:0}
+.trust b{display:block;font-size:14px}
+.trust span{color:var(--muted);font-size:12px}
+section{padding:56px 0 8px}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head h2{font-size:clamp(27px,4vw,38px);color:var(--black)}
+.sec-head p{color:var(--muted);margin-top:6px}
+.rule{width:64px;height:2px;background:var(--gold);margin:14px auto 0}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.catcard{position:relative;overflow:hidden;background:var(--beige);aspect-ratio:3/4;cursor:pointer}
+.catcard img,.catcard .ph{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.catcard:hover img{transform:scale(1.07)}
+.catcard .lbl{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(20,15,10,.82));color:#fff}
+.catcard .lbl h3{font-size:19px}
+.catcard .lbl span{font-size:12px;color:#e9dcc2;letter-spacing:.08em;text-transform:uppercase}
+.ph{display:grid;place-items:center;color:#fff;font-family:"Playfair Display",serif;font-size:44px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:200px;display:flex}
+.search input{flex:1;padding:12px 14px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:14px;outline:none}
+.search input:focus{border-color:var(--gold)}
+select{padding:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:#fff;padding:8px 16px;font-size:13px;border-radius:30px}
+.chip.active{background:var(--black);color:#f3e9d6;border-color:var(--black)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden;transition:box-shadow .3s,transform .3s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 14px 34px rgba(26,21,18,.12);transform:translateY(-3px)}
+.card .img{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer}
+.card .img img,.card .img .ph{width:100%;height:100%;object-fit:cover}
+.off{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;padding:4px 9px;letter-spacing:.05em}
+.tag{position:absolute;top:10px;right:10px;background:rgba(26,21,18,.85);color:var(--gold);font-size:11px;font-weight:600;padding:4px 9px;letter-spacing:.08em;text-transform:uppercase}
+.wish{position:absolute;bottom:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;display:grid;place-items:center}
+.wish.on{color:#c0392b;border-color:#c0392b}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .cat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.card h3{font-size:16.5px;line-height:1.3;cursor:pointer}
+.card h3:hover{color:var(--gold2)}
+.card .desc{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{margin-top:auto;padding-top:6px}
+.price b{font-size:18px;color:var(--black)}
+.price s{color:var(--muted);font-size:13.5px;margin-left:7px}
+.card .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.card .acts button{padding:11px 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--black)}
+.addbtn{background:#fff;color:var(--black)}
+.addbtn:hover{background:var(--beige)}
+.buybtn{background:var(--black);color:#f3e9d6}
+.buybtn:hover{background:var(--gold2);border-color:var(--gold2)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 16px;color:var(--muted);background:#fff;border:1px dashed var(--sand)}
+.offer{margin-top:56px;background:var(--black);color:#f3e9d6;padding:52px 24px;text-align:center}
+.offer h2{font-size:clamp(26px,4vw,40px);color:#fff}
+.offer h2 em{color:var(--gold);font-style:normal}
+.offer p{color:#cbbfa8;margin:12px auto 24px;max-width:560px}
+.code{display:inline-block;border:1px dashed var(--gold);color:var(--gold);padding:9px 22px;letter-spacing:.24em;font-weight:700;margin-bottom:24px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{background:#fff;border:1px solid var(--line);padding:24px}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+.review p{font-size:14px}
+.review .who{margin-top:14px;font-size:13px;color:var(--muted)}
+.review .who b{color:var(--black)}
+.news{margin:56px 0;background:var(--beige);border:1px solid var(--line);padding:44px 24px;text-align:center}
+.news h2{font-size:29px}
+.news p{color:var(--muted);margin:8px 0 20px}
+.news form{display:flex;max-width:480px;margin:0 auto}
+.news input{flex:1;padding:14px;border:1px solid var(--sand);font-family:inherit;outline:none;min-width:0}
+footer{background:var(--black);color:#cbbfa8;margin-top:56px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:30px;padding:52px 0 34px}
+footer h4{color:#fff;font-family:"Playfair Display",serif;font-size:17px;margin-bottom:14px}
+footer a,footer button.flink{display:block;color:#cbbfa8;font-size:13.5px;padding:4px 0;background:none;border:0;text-align:left;font-family:inherit;cursor:pointer}
+footer a:hover,footer button.flink:hover{color:var(--gold)}
+footer p{font-size:13.5px}
+.fbottom{border-top:1px solid #352b22;padding:16px 0;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wafloat{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1faa55;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.wafloat svg{width:30px;height:30px;fill:#fff}
+.drawer{position:fixed;inset:0;z-index:80;visibility:hidden}
+.drawer.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:rgba(20,15,10,.55);opacity:0;transition:.3s}
+.drawer.open .scrim{opacity:1}
+.panel{position:absolute;top:0;right:0;height:100%;width:min(430px,94vw);background:var(--cream);transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.open .panel{transform:none}
+.panel header{position:static;display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line);background:#fff}
+.panel header h3{font-size:20px}
+.x{background:none;border:0;font-size:24px;line-height:1;padding:4px 8px}
+.panel .scroll{overflow-y:auto;padding:16px;flex:1}
+.panel .foot{padding:16px;border-top:1px solid var(--line);background:#fff}
+.citem{display:flex;gap:12px;background:#fff;border:1px solid var(--line);padding:10px;margin-bottom:10px}
+.citem .th{width:64px;height:80px;flex:none;overflow:hidden}
+.citem .th img,.citem .th .ph{width:100%;height:100%;object-fit:cover;font-size:22px}
+.citem h4{font-size:14px;line-height:1.3}
+.citem .meta{font-size:12px;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:6px}
+.qty button{width:28px;height:28px;border:0;background:var(--beige);font-size:16px}
+.qty span{min-width:32px;text-align:center;font-weight:600}
+.rm{background:none;border:0;color:var(--red);font-size:12px;margin-left:10px;text-decoration:underline}
+.trow{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
+.trow.grand{font-size:17px;font-weight:700;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.coupon{display:flex;gap:8px;margin:12px 0}
+.coupon input{flex:1;padding:11px;border:1px solid var(--line);font-family:inherit;text-transform:uppercase;min-width:0}
+.coupon button{padding:11px 18px;background:var(--black);color:#f3e9d6;border:0;font-weight:600;font-size:12.5px;letter-spacing:.08em}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:14.5px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.payopt{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);padding:12px;margin-bottom:8px;cursor:pointer;font-size:14px}
+.payopt:has(input:checked){border-color:var(--gold);background:#fdf8ec}
+.note{font-size:12.5px;color:var(--muted);background:var(--beige);padding:11px 13px;margin:12px 0}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px;background:rgba(20,15,10,.6)}
+.modal.open{display:flex}
+.sheet{background:var(--cream);width:min(920px,100%);position:relative;animation:up .3s}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.sheet .x{position:absolute;top:8px;right:8px;z-index:2;background:#fff;border:1px solid var(--line);width:40px;height:40px}
+.detail{display:grid;grid-template-columns:1fr 1fr}
+.detail .dimg{aspect-ratio:4/5;background:var(--beige)}
+.detail .dimg img,.detail .dimg .ph{width:100%;height:100%;object-fit:cover}
+.detail .dbody{padding:30px}
+.detail h2{font-size:29px;line-height:1.2;margin:6px 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.opt{border:1px solid var(--sand);background:#fff;padding:8px 15px;font-size:13px}
+.opt.sel{background:var(--black);color:#f3e9d6;border-color:var(--black)}
+.optlabel{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.sheet .pad{padding:26px 30px 34px}
+.sheet .pad h2{font-size:28px;margin-bottom:14px}
+.sheet .pad p,.sheet .pad li{font-size:14.5px;margin-bottom:10px}
+.sheet .pad ul{padding-left:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--black);color:#f3e9d6;padding:13px 24px;z-index:120;font-size:14px;transition:.35s;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(3,1fr)}nav.main{display:none}.burger{display:grid}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+.hero{min-height:460px;background-position:72% center}
+.hero::before{background:linear-gradient(180deg,rgba(250,246,239,.94) 0%,rgba(250,246,239,.72) 55%,rgba(250,246,239,.25) 100%)}
+.hero-in{padding:44px 0}
+.grid{grid-template-columns:repeat(2,1fr);gap:11px}
+.cats{grid-template-columns:repeat(2,1fr)}
+.trust{grid-template-columns:repeat(2,1fr)}
+.trust div{border-bottom:1px solid var(--line)}
+.reviews{grid-template-columns:1fr}
+.detail{grid-template-columns:1fr}
+.detail .dbody{padding:20px}
+.logo-name{font-size:19px}
+.card .acts{grid-template-columns:1fr}
+section{padding-top:40px}
+}
+</style>
+</head>
+<body>
+<div class="announce">Pakistan-wide delivery &nbsp;•&nbsp; Cash on Delivery available &nbsp;•&nbsp; Order on WhatsApp <b>0321 9668270</b></div>
+<header id="hdr">
+  <div class="wrap hbar">
+    <button class="iconbtn burger" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})" aria-label="Menu">☰</button>
+    <a class="logo" href="#" onclick="goHome(event)">
+      <span class="logo-mark">HS</span>
+      <span><span class="logo-name">HS Collection</span><br><span class="logo-sub">Fashion &amp; Home</span></span>
+    </a>
+    <nav class="main">
+      <a href="#shop" onclick="setCat('all')">Shop All</a>
+      <a href="#shop" onclick="setCat('bedding')">Bedding</a>
+      <a href="#shop" onclick="setCat('women')">Women</a>
+      <a href="#shop" onclick="setCat('men')">Men</a>
+      <a href="#shop" onclick="setCat('unisex')">Unisex</a>
+      <a href="#shop" onclick="setCat('kids')">Kids</a>
+    </nav>
+    <div class="hicons">
+      <button class="iconbtn" onclick="focusSearch()" aria-label="Search">⌕</button>
+      <button class="iconbtn" onclick="openDrawer('wish')" aria-label="Wishlist">♡<span class="badge" id="wishCount" style="display:none">0</span></button>
+      <button class="iconbtn" onclick="openDrawer('cart')" aria-label="Cart">🛍<span class="badge" id="cartCount" style="display:none">0</span></button>
+    </div>
+  </div>
+  <div class="catbar"><div class="wrap" id="catbar"></div></div>
+</header>
+
+<div class="hero">
+  <div class="wrap"><div class="hero-in">
+    <div class="eyebrow">HS Collection — New Season</div>
+    <h1>Style Your Life,<br><em>Comfort Your Home.</em></h1>
+    <p>Premium bedding and elegant fashion for women, men and kids — crafted for Pakistani homes, delivered to your doorstep anywhere in Pakistan.</p>
+    <a class="btn gold" href="#shop">Shop Now</a>
+    <a class="btn ghost" href="#categories" style="margin-left:8px">Explore Collections</a>
+  </div></div>
+</div>
+
+<div class="trust">
+  <div><b>Cash on Delivery</b><span>Pay at your doorstep</span></div>
+  <div><b>Pakistan-wide Shipping</b><span>3–5 working days</span></div>
+  <div><b>JazzCash &amp; Easypaisa</b><span>Easy advance payment</span></div>
+  <div><b>WhatsApp Support</b><span>0321 9668270</span></div>
+</div>
+
+<section id="categories"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Collections</div><h2>Featured Categories</h2><div class="rule"></div></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="shop"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">HS Collection</div><h2 id="shopTitle">Shop All</h2><p id="shopSub">Best sellers, new arrivals and trending pieces — tap any product for full details.</p><div class="rule"></div></div>
+  <div class="toolbar">
+    <div class="search"><input id="q" type="search" placeholder="Search bedsheets, kurtas, dresses…" oninput="render()"></div>
+    <select id="sort" onchange="render()">
+      <option value="feat">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="off">Biggest Discount</option>
+    </select>
+    <select id="maxprice" onchange="render()">
+      <option value="0">Any Price</option>
+      <option value="2000">Under Rs 2,000</option>
+      <option value="4000">Under Rs 4,000</option>
+      <option value="7000">Under Rs 7,000</option>
+      <option value="12000">Under Rs 12,000</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<div class="wrap"><div class="offer">
+  <div class="eyebrow" style="color:var(--gold)">Seasonal Offer</div>
+  <h2>Special Discounts — <em>up to 40% off</em></h2>
+  <p>Use this code at checkout for an extra 10% off your order. Limited-time seasonal offer on bedding and fashion essentials.</p>
+  <div class="code">WELCOME10</div><br>
+  <a class="btn gold" href="#shop" onclick="setCat('all')">Shop the Sale</a>
+</div></div>
+
+<section><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Happy Customers</div><h2>Customer Reviews</h2><div class="rule"></div></div>
+  <div class="reviews">
+    <div class="review"><div class="stars">★★★★★</div><p>"Bedsheet ki quality bohat achi hai, rang bhi bilkul waisa hi jaisa photo mein tha. Delivery 3 din mein mil gayi."</p><div class="who"><b>Ayesha K.</b> — Lahore</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>"Kurta ki stitching aur fabric dono premium hain. Size bilkul perfect aya. HS Collection se dobara order karunga."</p><div class="who"><b>Usman R.</b> — Faisalabad</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>"Beti ke liye dress liya tha, bohat pyara hai aur price bhi munasib. WhatsApp par order karna bohat asan tha."</p><div class="who"><b>Fatima S.</b> — Karachi</div></div>
+  </div>
+  <div class="news">
+    <h2>Join the HS Collection List</h2>
+    <p>New arrivals, seasonal sales and exclusive offers — straight to your inbox.</p>
+    <form onsubmit="return subscribe(event)"><input id="newsEmail" type="email" placeholder="Your email address" required><button class="btn" type="submit">Subscribe</button></form>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <div class="logo" style="margin-bottom:14px"><span class="logo-mark">HS</span><span><span class="logo-name" style="color:#fff">HS Collection</span><br><span class="logo-sub">Fashion &amp; Home</span></span></div>
+      <p>Premium bedding and fashion for the whole family — women, men, unisex and kids. Delivered across Pakistan.</p>
+      <p style="margin-top:12px">WhatsApp: <a href="https://wa.me/923219668270" target="_blank" rel="noopener" style="display:inline;color:var(--gold)">0321 9668270</a></p>
+    </div>
+    <div><h4>Shop</h4>
+      <button class="flink" onclick="setCat('bedding')">Bedding Collection</button>
+      <button class="flink" onclick="setCat('women')">Women's Collection</button>
+      <button class="flink" onclick="setCat('men')">Men's Collection</button>
+      <button class="flink" onclick="setCat('unisex')">Unisex Collection</button>
+      <button class="flink" onclick="setCat('kids')">Kids Collection</button>
+    </div>
+    <div><h4>Help</h4>
+      <button class="flink" onclick="openPage('about')">About Us</button>
+      <button class="flink" onclick="openPage('contact')">Contact Us</button>
+      <button class="flink" onclick="openPage('faq')">FAQs</button>
+      <button class="flink" onclick="openPage('shipping')">Shipping &amp; Return Policy</button>
+      <button class="flink" onclick="openPage('privacy')">Privacy Policy</button>
+    </div>
+    <div><h4>Payment &amp; Delivery</h4>
+      <p>Cash on Delivery<br>Bank Transfer<br>JazzCash &amp; Easypaisa<br><br>Delivery charges Rs 250 nationwide.<br>Free delivery on orders over Rs 8,000.</p>
+    </div>
+  </div>
+  <div class="wrap fbottom"><span>© <span id="yr"></span> HS Collection. All rights reserved.</span><span>Style Your Life, Comfort Your Home.</span></div>
+</footer>
+
+<a class="wafloat" href="https://wa.me/923219668270?text=Assalamualaikum!%20Mujhe%20HS%20Collection%20ke%20products%20ke%20bare%20mein%20maloomat%20chahiye." target="_blank" rel="noopener" aria-label="WhatsApp">
+<svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L4.6 29l7.3-1.9c1.3.7 2.7 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.3 0-2.6-.4-3.7-1l-.3-.2-2.8.7.8-2.7-.2-.3c-.8-1.2-1.2-2.6-1.2-4C8.6 13.2 11.9 10 16 10s7.4 3.2 7.4 7.3-3.3 7.5-7.4 7.5zm4.1-5.6c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.4-4.7-4-.2-.4.2-.4.6-1.3 0-.2 0-.3-.1-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 3.9 4.9 5.2 1.8 1 2.5 1.1 3.4.9.5-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<div class="drawer" id="drawer">
+  <div class="scrim" onclick="closeDrawer()"></div>
+  <div class="panel">
+    <header><h3 id="drawerTitle">Your Cart</h3><button class="x" onclick="closeDrawer()">×</button></header>
+    <div class="scroll" id="drawerBody"></div>
+    <div class="foot" id="drawerFoot"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const WA='923219668270';
+const CATS={
+ bedding:{name:'Bedding',title:'Bedding Collection',img:'img/cat-bedding.jpg',subs:['Bedsheets','Comforter Sets','Quilt Covers','Pillow Covers','Blankets','Bedspreads','Complete Bedding Sets']},
+ women:{name:'Women',title:"Women's Collection",img:'img/cat-women.jpg',subs:['Stitched Dresses','Unstitched Suits','Casual Wear','Formal Wear','Luxury Pret','2-Piece Suits','3-Piece Suits']},
+ men:{name:'Men',title:"Men's Collection",img:'img/cat-men.jpg',subs:['Stitched Clothing','Unstitched Fabric','Casual Wear','Formal Wear','Kurtas','Shalwar Kameez','Shirts and Trousers']},
+ unisex:{name:'Unisex',title:'Unisex Collection',grad:'linear-gradient(150deg,#3a3129,#8a6d3f)',subs:['T-Shirts','Hoodies','Sweatshirts','Tracksuits','Casual Wear','Matching Outfits']},
+ kids:{name:'Kids',title:'Kids Collection',grad:'linear-gradient(150deg,#c9a45c,#e8cf9f)',subs:['Boys Clothing','Girls Clothing','Baby Clothing','Kids Dresses','Kids Suits','Casual Wear','Party Wear','Kids Nightwear']}
+};
+const PRODUCTS=[
+{id:1,name:'Luxury Cotton Bedsheet Set — Ivory Gold',cat:'bedding',sub:'Bedsheets',price:3499,old:4999,tag:'Best Seller',img:'img/cat-bedding.jpg',sizes:['Single','Double','King'],colors:['Ivory','Beige','White'],fabric:'100% Cotton, 300 TC',desc:'Soft breathable cotton bedsheet with 2 pillow covers. Elegant gold border, fade-resistant colours.'},
+{id:2,name:'Premium Comforter Set 7-Piece — Beige',cat:'bedding',sub:'Comforter Sets',price:8999,old:12999,tag:'Trending',sizes:['Double','King'],colors:['Beige','Cream','Grey'],fabric:'Microfiber fill, cotton cover',desc:'Complete 7-piece comforter set with quilted stitching for cozy winter nights.'},
+{id:3,name:'Embroidered Quilt Cover — Soft Gold',cat:'bedding',sub:'Quilt Covers',price:4299,old:5999,sizes:['Double','King'],colors:['Soft Gold','Cream'],fabric:'Cotton satin',desc:'Delicate embroidery on smooth cotton satin. Hidden zipper, easy to wash.'},
+{id:4,name:'Velvet Blanket — Warm Beige',cat:'bedding',sub:'Blankets',price:2799,old:3999,tag:'New Arrival',sizes:['Single','Double'],colors:['Beige','Maroon','Navy'],fabric:'Premium velvet fleece',desc:'Thick, warm and feather-soft velvet blanket for winter comfort.'},
+{id:5,name:'Luxury Pret 3-Piece — Cream Gold Embroidered',cat:'women',sub:'Luxury Pret',price:7499,old:10999,tag:'Best Seller',img:'img/cat-women.jpg',sizes:['S','M','L','XL'],colors:['Cream','Beige','Black'],fabric:'Chiffon shirt, raw silk trouser',desc:'Hand-finished gold embroidery on premium chiffon with dupatta. Ready to wear.'},
+{id:6,name:'Unstitched 3-Piece Suit — Lawn Collection',cat:'women',sub:'Unstitched Suits',price:3999,old:5499,sizes:['Unstitched'],colors:['Pink','Mint','Sky Blue','Lemon'],fabric:'Premium lawn, chiffon dupatta',desc:'Digital printed lawn 3-piece with embroidered neckline and chiffon dupatta.'},
+{id:7,name:'Formal Stitched Dress — Black Elegance',cat:'women',sub:'Formal Wear',price:6499,old:8999,tag:'Trending',sizes:['S','M','L'],colors:['Black','Maroon'],fabric:'Raw silk with organza dupatta',desc:'Elegant formal dress with subtle gold work, perfect for evening occasions.'},
+{id:8,name:'Casual 2-Piece Co-ord — Sand',cat:'women',sub:'2-Piece Suits',price:3299,old:4499,sizes:['S','M','L','XL'],colors:['Sand','Olive','White'],fabric:'Cotton cambric',desc:'Everyday comfort co-ord set in breathable cambric cotton.'},
+{id:9,name:'Premium Kurta — Black with Gold Embroidery',cat:'men',sub:'Kurtas',price:4499,old:6499,tag:'Best Seller',img:'img/cat-men.jpg',sizes:['S','M','L','XL'],colors:['Black','White','Navy'],fabric:'Wash & wear premium',desc:'Classic black kurta with fine gold embroidery on collar and placket.'},
+{id:10,name:'Shalwar Kameez — Classic White',cat:'men',sub:'Shalwar Kameez',price:3999,old:5499,sizes:['S','M','L','XL'],colors:['White','Cream','Grey'],fabric:'Cotton satin',desc:'Timeless white shalwar kameez, tailored fit with premium stitching.'},
+{id:11,name:'Unstitched Fabric — Premium Wash & Wear',cat:'men',sub:'Unstitched Fabric',price:2999,old:3999,sizes:['4.5 Meter'],colors:['Charcoal','Brown','Blue'],fabric:'Wash & wear, wrinkle-free',desc:'4.5 meter premium fabric, enough for complete shalwar kameez suit.'},
+{id:12,name:'Formal Shirt & Trouser Set',cat:'men',sub:'Shirts and Trousers',price:4999,old:6999,sizes:['M','L','XL'],colors:['White','Light Blue'],fabric:'Cotton poplin shirt, twill trouser',desc:'Office-ready formal set with slim-fit shirt and tailored trouser.'},
+{id:13,name:'Oversized Hoodie — Beige',cat:'unisex',sub:'Hoodies',price:2799,old:3999,tag:'Trending',sizes:['S','M','L','XL'],colors:['Beige','Black','Grey'],fabric:'Fleece, 320 GSM',desc:'Cozy oversized fleece hoodie with kangaroo pocket. For him and her.'},
+{id:14,name:'Essential T-Shirt Pack of 2',cat:'unisex',sub:'T-Shirts',price:1799,old:2499,sizes:['S','M','L','XL'],colors:['White+Black','Beige+Olive'],fabric:'100% Cotton jersey',desc:'Two premium cotton tees, pre-shrunk and bio-washed for softness.'},
+{id:15,name:'Tracksuit Set — Charcoal',cat:'unisex',sub:'Tracksuits',price:4499,old:6299,tag:'New Arrival',sizes:['M','L','XL'],colors:['Charcoal','Navy'],fabric:'Polyester fleece',desc:'Complete tracksuit with zip jacket and jogger trouser.'},
+{id:16,name:'Matching Outfit Set — Cream',cat:'unisex',sub:'Matching Outfits',price:5499,old:7499,sizes:['M','L'],colors:['Cream','Black'],fabric:'Cotton fleece',desc:'Matching couple/family outfit set in soft cream fleece.'},
+{id:17,name:'Girls Party Dress — Golden Frill',cat:'kids',sub:'Kids Dresses',price:3299,old:4599,tag:'Best Seller',sizes:['2-3Y','4-5Y','6-7Y','8-9Y'],colors:['Golden','Pink'],fabric:'Net with satin lining',desc:'Twirl-ready party dress with golden frills and soft inner lining.'},
+{id:18,name:'Boys Kurta Shalwar — White',cat:'kids',sub:'Kids Suits',price:2499,old:3499,sizes:['2-3Y','4-5Y','6-7Y','8-10Y'],colors:['White','Cream','Sky Blue'],fabric:'Cotton',desc:'Classic boys kurta shalwar with embroidered collar, Eid ready.'},
+{id:19,name:'Baby Clothing Set 5-Piece',cat:'kids',sub:'Baby Clothing',price:1999,old:2799,sizes:['0-6M','6-12M','12-18M'],colors:['Cream','Pink','Blue'],fabric:'Organic cotton',desc:'Gentle 5-piece baby set — rompers, cap, mittens and bib.'},
+{id:20,name:'Kids Nightwear — Soft Cotton',cat:'kids',sub:'Kids Nightwear',price:1499,old:2099,tag:'New Arrival',sizes:['3-4Y','5-6Y','7-8Y'],colors:['Beige','Mint'],fabric:'Soft cotton jersey',desc:'Breathable cotton night suit for comfortable sleep.'}
+];
+let curCat='all',curSub='all';
+let cart=JSON.parse(localStorage.getItem('hs_cart')||'[]');
+let wish=JSON.parse(localStorage.getItem('hs_wish')||'[]');
+let coupon=0;
+const fmt=n=>'Rs '+n.toLocaleString('en-PK');
+const $=id=>document.getElementById(id);
+function imgHtml(p,cls){return p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="ph" style="background:${CATS[p.cat].grad||'linear-gradient(150deg,#c9a45c,#8a6d3f)'}">HS</div>`}
+function save(){localStorage.setItem('hs_cart',JSON.stringify(cart));localStorage.setItem('hs_wish',JSON.stringify(wish));badges()}
+function badges(){const c=cart.reduce((a,i)=>a+i.qty,0);$('cartCount').textContent=c;$('cartCount').style.display=c?'grid':'none';$('wishCount').textContent=wish.length;$('wishCount').style.display=wish.length?'grid':'none'}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function buildCats(){
+ $('cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<div class="catcard" onclick="setCat('${k}')">${c.img?`<img src="${c.img}" alt="${c.title}" loading="lazy">`:`<div class="ph" style="background:${c.grad}">HS</div>`}<div class="lbl"><span>${PRODUCTS.filter(p=>p.cat===k).length} products</span><h3>${c.title}</h3></div></div>`).join('');
+ $('catbar').innerHTML=[['all','Shop All'],...Object.entries(CATS).map(([k,c])=>[k,c.name])].map(([k,n])=>`<button data-cat="${k}" onclick="setCat('${k}')">${n}</button>`).join('');
+}
+function setCat(k){curCat=k;curSub='all';render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function setSub(s){curSub=s;render()}
+function goHome(e){e.preventDefault();curCat='all';curSub='all';$('q').value='';render();window.scrollTo({top:0,behavior:'smooth'})}
+function focusSearch(){document.getElementById('shop').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('q').focus(),450)}
+function render(){
+ document.querySelectorAll('#catbar button').forEach(b=>b.classList.toggle('active',b.dataset.cat===curCat));
+ $('shopTitle').textContent=curCat==='all'?'Shop All':CATS[curCat].title;
+ const subs=curCat==='all'?[]:CATS[curCat].subs;
+ $('chips').innerHTML=subs.length?['all',...subs].map(s=>`<button class="chip ${curSub===s?'active':''}" onclick="setSub('${s.replace(/'/g,"\\'")}')">${s==='all'?'All':s}</button>`).join(''):'';
+ const q=$('q').value.trim().toLowerCase(),max=+$('maxprice').value,sort=$('sort').value;
+ let list=PRODUCTS.filter(p=>(curCat==='all'||p.cat===curCat)&&(curSub==='all'||p.sub===curSub)&&(!max||p.price<=max)&&(!q||(p.name+' '+p.sub+' '+CATS[p.cat].name+' '+p.fabric).toLowerCase().includes(q)));
+ if(sort==='low')list.sort((a,b)=>a.price-b.price);
+ if(sort==='high')list.sort((a,b)=>b.price-a.price);
+ if(sort==='off')list.sort((a,b)=>(1-b.price/b.old)-(1-a.price/a.old));
+ $('grid').innerHTML=list.length?list.map(p=>{const off=Math.round((1-p.price/p.old)*100);return `<div class="card">
+  <div class="img" onclick="openProduct(${p.id})">${imgHtml(p)}<span class="off">-${off}%</span>${p.tag?`<span class="tag">${p.tag}</span>`:''}
+  <button class="wish ${wish.includes(p.id)?'on':''}" onclick="event.stopPropagation();toggleWish(${p.id})" aria-label="Wishlist">${wish.includes(p.id)?'♥':'♡'}</button></div>
+  <div class="body"><div class="cat">${CATS[p.cat].name} • ${p.sub}</div><h3 onclick="openProduct(${p.id})">${p.name}</h3>
+  <p class="desc">${p.desc}</p><div class="price"><b>${fmt(p.price)}</b><s>${fmt(p.old)}</s></div>
+  <div class="acts"><button class="addbtn" onclick="addCart(${p.id})">Add to Cart</button><button class="buybtn" onclick="buyNow(${p.id})">Buy Now</button></div></div></div>`}).join('')
+ :'<div class="empty">No products found. Try a different search or category.</div>';
+}
+function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render();toast(wish.includes(id)?'Added to wishlist ♡':'Removed from wishlist')}
+function addCart(id,size,color,qty){
+ const p=PRODUCTS.find(x=>x.id===id);size=size||p.sizes[0];color=color||p.colors[0];qty=qty||1;
+ const ex=cart.find(i=>i.id===id&&i.size===size&&i.color===color);
+ if(ex)ex.qty+=qty;else cart.push({id,size,color,qty});
+ save();toast('Added to cart: '+p.name);
+}
+function buyNow(id){addCart(id);openDrawer('cart')}
+let dSel={};
+function openProduct(id){
+ const p=PRODUCTS.find(x=>x.id===id);dSel={size:p.sizes[0],color:p.colors[0],qty:1};
+ const off=Math.round((1-p.price/p.old)*100);
+ const rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==id).slice(0,4);
+ $('sheet').innerHTML=`<button class="x" onclick="closeModal()">×</button>
+ <div class="detail"><div class="dimg">${imgHtml(p)}</div><div class="dbody">
+ <div class="cat" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);font-weight:600">${CATS[p.cat].title} • ${p.sub}</div>
+ <h2>${p.name}</h2><div class="stars">★★★★★</div>
+ <div class="price"><b style="font-size:26px">${fmt(p.price)}</b><s>${fmt(p.old)}</s> <span style="color:var(--red);font-weight:700">Save ${off}%</span></div>
+ <p style="color:var(--muted);margin:12px 0">${p.desc}</p>
+ <p style="font-size:13.5px"><b>Fabric:</b> ${p.fabric}</p>
+ <div class="optlabel" style="margin-top:16px">Size</div><div class="opts" id="dSizes">${p.sizes.map(s=>`<button class="opt ${s===dSel.size?'sel':''}" onclick="dPick('size','${s}',this)">${s}</button>`).join('')}</div>
+ <div class="optlabel">Colour</div><div class="opts" id="dColors">${p.colors.map(c=>`<button class="opt ${c===dSel.color?'sel':''}" onclick="dPick('color','${c}',this)">${c}</button>`).join('')}</div>
+ <div class="optlabel">Quantity</div><div class="qty" style="margin:8px 0 4px"><button onclick="dQty(-1)">−</button><span id="dQtyN">1</span><button onclick="dQty(1)">+</button></div>
+ <div class="dacts"><button class="btn ghost" onclick="addCart(${p.id},dSel.size,dSel.color,dSel.qty)">Add to Cart</button>
+ <button class="btn gold" onclick="addCart(${p.id},dSel.size,dSel.color,dSel.qty);closeModal();openDrawer('cart')">Buy Now</button></div>
+ <a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Assalamualaikum! Mujhe ye product chahiye: '+p.name+' ('+fmt(p.price)+')')}">Order on WhatsApp</a>
+ <div class="note">Cash on Delivery available • Delivery Rs 250, free over Rs 8,000 • 3–5 working days</div>
+ </div></div>
+ ${rel.length?`<div class="pad" style="padding-top:6px"><h3 class="serif" style="font-size:23px;margin-bottom:14px">Related Products</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${rel.map(r=>`<div class="card"><div class="img" onclick="openProduct(${r.id})">${imgHtml(r)}</div><div class="body"><h3 onclick="openProduct(${r.id})">${r.name}</h3><div class="price"><b>${fmt(r.price)}</b><s>${fmt(r.old)}</s></div></div></div>`).join('')}</div></div>`:''}`;
+ $('modal').classList.add('open');document.body.style.overflow='hidden';
+}
+function dPick(k,v,el){dSel[k]=v;el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel')}
+function dQty(d){dSel.qty=Math.max(1,dSel.qty+d);$('dQtyN').textContent=dSel.qty}
+function closeModal(){$('modal').classList.remove('open');document.body.style.overflow=''}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function totals(){const sub=cart.reduce((a,i)=>a+PRODUCTS.find(p=>p.id===i.id).price*i.qty,0);const disc=Math.round(sub*coupon);const ship=sub===0?0:(sub-disc>=8000?0:250);return{sub,disc,ship,total:sub-disc+ship}}
+function openDrawer(kind){
+ $('drawer').classList.add('open');document.body.style.overflow='hidden';
+ if(kind==='wish'){$('drawerTitle').textContent='Wishlist';renderWish()}
+ else{$('drawerTitle').textContent='Your Cart';renderCart()}
+}
+function closeDrawer(){$('drawer').classList.remove('open');document.body.style.overflow=''}
+function renderWish(){
+ const list=PRODUCTS.filter(p=>wish.includes(p.id));
+ $('drawerBody').innerHTML=list.length?list.map(p=>`<div class="citem"><div class="th">${imgHtml(p)}</div><div style="flex:1"><h4>${p.name}</h4><div class="meta">${fmt(p.price)} <s>${fmt(p.old)}</s></div>
+ <button class="rm" style="color:var(--gold2)" onclick="addCart(${p.id})">Add to Cart</button><button class="rm" onclick="toggleWish(${p.id});renderWish()">Remove</button></div></div>`).join('')
+ :'<div class="empty">Your wishlist is empty.<br>Tap ♡ on any product to save it here.</div>';
+ $('drawerFoot').innerHTML=list.length?'<button class="btn block" onclick="openDrawer(\'cart\')">View Cart</button>':'';
+}
+function renderCart(){
+ if(!cart.length){$('drawerBody').innerHTML='<div class="empty">Your cart is empty.<br><br><button class="btn gold" onclick="closeDrawer();document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">Start Shopping</button></div>';$('drawerFoot').innerHTML='';return}
+ $('drawerBody').innerHTML=cart.map((i,idx)=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<div class="citem"><div class="th">${imgHtml(p)}</div>
+ <div style="flex:1"><h4>${p.name}</h4><div class="meta">Size: ${i.size} • Colour: ${i.color}</div>
+ <div class="qty"><button onclick="cQty(${idx},-1)">−</button><span>${i.qty}</span><button onclick="cQty(${idx},1)">+</button></div>
+ <button class="rm" onclick="cRemove(${idx})">Remove</button></div>
+ <div style="font-weight:700">${fmt(p.price*i.qty)}</div></div>`}).join('')
+ +`<div class="coupon"><input id="couponIn" placeholder="Coupon code (WELCOME10)"><button onclick="applyCoupon()">Apply</button></div>`;
+ const t=totals();
+ $('drawerFoot').innerHTML=`<div class="trow"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+ ${t.disc?`<div class="trow" style="color:var(--red)"><span>Coupon discount (10%)</span><span>− ${fmt(t.disc)}</span></div>`:''}
+ <div class="trow"><span>Delivery</span><span>${t.ship?fmt(t.ship):'FREE'}</span></div>
+ <div class="trow grand"><span>Total</span><span>${fmt(t.total)}</span></div>
+ <button class="btn gold block" style="margin-top:12px" onclick="renderCheckout()">Proceed to Checkout</button>`;
+}
+function cQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);save();renderCart()}
+function cRemove(idx){cart.splice(idx,1);save();renderCart()}
+function applyCoupon(){const v=$('couponIn').value.trim().toUpperCase();if(v==='WELCOME10'){coupon=.10;toast('Coupon applied: 10% off 🎉')}else{coupon=0;toast('Invalid coupon code')}renderCart()}
+function renderCheckout(){
+ const t=totals();
+ $('drawerTitle').textContent='Checkout';
+ $('drawerBody').innerHTML=`
+ <div class="field"><label>Full Name *</label><input id="coName" placeholder="Your name"></div>
+ <div class="f2"><div class="field"><label>Mobile / WhatsApp *</label><input id="coPhone" placeholder="03xx xxxxxxx"></div>
+ <div class="field"><label>City *</label><input id="coCity" placeholder="City"></div></div>
+ <div class="field"><label>Complete Address *</label><textarea id="coAddr" rows="2" placeholder="House, street, area"></textarea></div>
+ <div class="field"><label>Payment Method</label>
+ <label class="payopt"><input type="radio" name="pay" value="Cash on Delivery" checked> Cash on Delivery</label>
+ <label class="payopt"><input type="radio" name="pay" value="JazzCash"> JazzCash</label>
+ <label class="payopt"><input type="radio" name="pay" value="Easypaisa"> Easypaisa</label>
+ <label class="payopt"><input type="radio" name="pay" value="Bank Transfer"> Bank Transfer</label></div>
+ <div class="note">JazzCash / Easypaisa / Bank payment details will be shared on WhatsApp after you place the order. Delivery 3–5 working days.</div>
+ <div class="trow"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+ ${t.disc?`<div class="trow" style="color:var(--red)"><span>Coupon discount</span><span>− ${fmt(t.disc)}</span></div>`:''}
+ <div class="trow"><span>Delivery</span><span>${t.ship?fmt(t.ship):'FREE'}</span></div>
+ <div class="trow grand"><span>Total</span><span>${fmt(t.total)}</span></div>`;
+ $('drawerFoot').innerHTML=`<button class="btn wa block" onclick="placeOrder()">Place Order on WhatsApp</button>
+ <button class="btn ghost block" style="margin-top:8px" onclick="openDrawer('cart')">Back to Cart</button>`;
+}
+function placeOrder(){
+ const name=$('coName').value.trim(),phone=$('coPhone').value.trim(),city=$('coCity').value.trim(),addr=$('coAddr').value.trim();
+ if(!name||!phone||!city||!addr){toast('Please fill name, phone, city and address');return}
+ const pay=document.querySelector('input[name=pay]:checked').value,t=totals();
+ const ref='HS-'+Date.now().toString(36).toUpperCase();
+ const lines=cart.map((i,n)=>{const p=PRODUCTS.find(x=>x.id===i.id);return `${n+1}. ${p.name}\n   Size: ${i.size} | Colour: ${i.color} | Qty: ${i.qty} | ${fmt(p.price*i.qty)}`}).join('\n');
+ const msg=`Assalamualaikum HS Collection! New Order ${ref}\n\n${lines}\n\nSubtotal: ${fmt(t.sub)}${t.disc?'\nCoupon WELCOME10: -'+fmt(t.disc):''}\nDelivery: ${t.ship?fmt(t.ship):'FREE'}\nTotal: ${fmt(t.total)}\nPayment: ${pay}\n\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${addr}`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+ cart=[];coupon=0;save();closeDrawer();
+ toast('Order '+ref+' — WhatsApp par bheja gaya. Shukriya!');
+}
+function subscribe(e){e.preventDefault();const em=$('newsEmail').value.trim();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Assalamualaikum! Mujhe HS Collection ki offers chahiye. Mera email: '+em),'_blank');toast('Shukriya! Offers ke liye WhatsApp par confirm kar dein.');e.target.reset();return false}
+const PAGES={
+about:['About Us','<p>HS Collection is a premium Pakistani fashion and home textile brand offering elegant bedding, women\'s stitched &amp; unstitched clothing, men\'s clothing, unisex essentials and kids fashion.</p><p>Our promise is simple: premium quality, honest prices and comfortable designs for every Pakistani home — delivered to your doorstep anywhere in Pakistan.</p><p><b>Style Your Life, Comfort Your Home.</b></p>'],
+contact:['Contact Us','<p>Order ya kisi bhi sawal ke liye WhatsApp par rabta karein:</p><p><b>WhatsApp:</b> <a href="https://wa.me/923219668270" target="_blank" rel="noopener" style="color:var(--gold2)">0321 9668270</a></p><p>Timings: Monday–Saturday, 9 AM – 9 PM (PKT)</p><p>Delivery: Pakistan-wide, 3–5 working days.</p>'],
+faq:['FAQs','<p><b>Order kaise karoon?</b><br>Product cart mein daalein, checkout par details bharein — order WhatsApp par confirm ho jayega. Ya seedha WhatsApp 0321 9668270 par message karein.</p><p><b>Payment options?</b><br>Cash on Delivery, JazzCash, Easypaisa aur Bank Transfer.</p><p><b>Delivery charges?</b><br>Rs 250 nationwide. Rs 8,000 se zyada ke order par delivery FREE.</p><p><b>Delivery time?</b><br>3–5 working days.</p><p><b>Size exchange?</b><br>Size ka masla ho to 7 din ke andar WhatsApp par rabta karein.</p>'],
+shipping:['Shipping & Return Policy','<ul><li>Pakistan-wide delivery in 3–5 working days.</li><li>Delivery charges Rs 250; free on orders over Rs 8,000.</li><li>Wrong or damaged product mile to delivery ke 7 din ke andar photo/video ke saath WhatsApp 0321 9668270 par report karein — replacement ya refund diya jayega.</li><li>Size exchange 7 din ke andar available hai (product unused, tags ke saath).</li><li>Refunds JazzCash/Easypaisa/bank par 3–5 working days mein process hote hain.</li></ul>'],
+privacy:['Privacy Policy','<p>HS Collection aap ki maloomat (naam, phone, address) sirf order delivery aur customer support ke liye istemal karta hai. Aap ka data kisi third party ko farokht nahi kiya jata.</p><p>Order WhatsApp ke zariye confirm hota hai; payment details bhi WhatsApp par share ki jati hain. Kisi sawal ke liye WhatsApp 0321 9668270 par rabta karein.</p>']
+};
+function openPage(k){const[title,body]=PAGES[k];$('sheet').innerHTML=`<button class="x" onclick="closeModal()">×</button><div class="pad"><h2>${title}</h2>${body}</div>`;$('modal').classList.add('open');document.body.style.overflow='hidden'}
+window.addEventListener('scroll',()=>{$('hdr').classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer()}});
+$('yr').textContent=new Date().getFullYear();
+buildCats();render();badges();
+</script>
+</body>
+</html>

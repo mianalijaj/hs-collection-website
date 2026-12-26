@@ -6,15 +6,18 @@ header{background:#171310;color:#e8cf9f;padding:16px 20px;display:flex;align-ite
 header img{height:52px;background:#fff;border-radius:8px;padding:4px}header h1{font-size:20px;margin:0}header p{margin:2px 0 0;color:#cbbd9d;font-size:13px}
 .wrap{max-width:1100px;margin:0 auto;padding:20px}
 .card{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:18px;margin-bottom:16px}
-input{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%}
-button{background:#171310;color:#e8cf9f;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
-button.gold{background:#b08d57;color:#fff}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #eee;font-size:14px}
+input,select,textarea{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%;font-family:inherit}
+label{font-size:13px;font-weight:bold;display:block;margin:10px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button{background:#171310;color:#e8cf9f;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;font-weight:bold;margin:4px 4px 4px 0}
+button.gold{background:#b08d57;color:#fff}button.red{background:#b00020;color:#fff}button.grey{background:#eee;color:#333}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #eee;font-size:14px;vertical-align:top}
+td img{width:54px;height:54px;object-fit:cover;border-radius:8px;background:#f3ead6}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .stat{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:16px}.stat b{font-size:26px;display:block}
-#panel{display:none}.ok{color:#177245}.err{color:#b00020}
+#panel{display:none}.ok{color:#177245}.err{color:#b00020}.hidden-badge{background:#eee;border-radius:20px;padding:2px 8px;font-size:12px}
 </style></head><body>
-<header><img src="img/logo.png" alt="HS Collection"><div><h1>HS Collection — Admin Panel</h1><p>Products, prices aur orders — live database</p></div></header>
+<header><img src="img/logo.png" alt="HS Collection"><div><h1>HS Collection — Admin Panel</h1><p>Product add, edit, hide, delete — sab live website par</p></div></header>
 <div class="wrap">
 <div class="card" id="login"><h2>Admin Login</h2><p>Owner ki Supabase email aur password se login karein.</p>
 <input type="email" id="email" placeholder="Email"><br><br>
@@ -22,10 +25,29 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 <button class="gold" onclick="login()">Login</button><p id="err" class="err"></p></div>
 <div id="panel">
 <div class="stats"><div class="stat"><b id="count">0</b>Products</div><div class="stat"><b id="ocount">0</b>Orders</div><div class="stat"><b>Live</b>hscollection.dpdns.org</div></div><br>
-<div class="card"><h2>Products</h2><p>Price badal kar <b>Save</b> dabayein — website par foran update ho jayega.</p>
-<input id="q" placeholder="Search product..." oninput="render()"><br><br>
-<div style="overflow:auto"><table><thead><tr><th>#</th><th>Product</th><th>Category</th><th>Price (Rs)</th><th>Old Price</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card"><h2 id="formTitle">Naya Product Add Karein</h2>
+<input type="hidden" id="f-id">
+<div class="grid">
+<div><label>Product Name *</label><input id="f-name" placeholder="e.g. Luxury Bedsheet Set"></div>
+<div><label>Category *</label><select id="f-cat"><option value="bedding">Bedding</option><option value="women">Women</option><option value="men">Men</option><option value="unisex">Unisex</option><option value="kids">Kids</option></select></div>
+<div><label>Sub Category</label><input id="f-sub" placeholder="e.g. Bedsheets"></div>
+<div><label>Price (Rs) *</label><input type="number" id="f-price" placeholder="3499"></div>
+<div><label>Old Price (Rs)</label><input type="number" id="f-old" placeholder="4999"></div>
+<div><label>Tag</label><select id="f-tag"><option value="">None</option><option>Best Seller</option><option>Trending</option><option>New Arrival</option></select></div>
+<div><label>Sizes (comma se alag)</label><input id="f-sizes" placeholder="S, M, L, XL"></div>
+<div><label>Colors (comma se alag)</label><input id="f-colors" placeholder="Black, White, Beige"></div>
+<div><label>Fabric</label><input id="f-fabric" placeholder="100% Cotton"></div>
+</div>
+<label>Product Photo</label><input type="file" id="f-photo" accept="image/*">
+<label>ya Photo ka Link (URL)</label><input id="f-img" placeholder="https://...">
+<div id="imgPreview" style="margin-top:8px"></div>
+<label>Description</label><textarea id="f-desc" rows="3" placeholder="Product ki tafseel likhein"></textarea><br>
+<button class="gold" id="saveBtn" onclick="saveProduct()">Product Add Karo — Website Par Live</button>
+<button class="grey" onclick="resetForm()">Cancel / Clear</button>
 <p id="msg"></p></div>
+<div class="card"><h2>Saaray Products</h2>
+<input id="q" placeholder="Search product..." oninput="render()"><br><br>
+<div style="overflow:auto"><table><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 <div class="card"><h2>Orders</h2><div id="orders">Loading...</div></div>
 <button onclick="logout()">Logout</button> <button onclick="location.href='index.html'">Website Dekhein</button>
 </div></div>
@@ -34,36 +56,91 @@ const SB_URL='https://lydxtiigenrrtzvklape.supabase.co';
 const SB_KEY='sb_publishable_E9gm_NUoWQZ-IebwS36T5A_7DAygfJd';
 let token=sessionStorage.getItem('hs_admin_token')||'';
 let items=[];
-async function api(path,opts={}){
- const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,Authorization:'Bearer '+(token||SB_KEY),'Content-Type':'application/json',Prefer:'return=representation',...(opts.headers||{})}});
- return r;
-}
+const $=id=>document.getElementById(id);
+async function api(path,opts={}){return fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,Authorization:'Bearer '+(token||SB_KEY),'Content-Type':'application/json',Prefer:'return=representation',...(opts.headers||{})}})}
 async function login(){
- const email=document.getElementById('email').value.trim(),password=document.getElementById('pw').value;
+ const email=$('email').value.trim(),password=$('pw').value;
  const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
  const d=await r.json();
- if(!r.ok||!d.access_token){document.getElementById('err').textContent='Login nahi hua — email/password check karein. Owner ka user Supabase Authentication mein bana hona chahiye.';return}
+ if(!r.ok||!d.access_token){$('err').textContent='Login nahi hua — email/password check karein.';return}
  token=d.access_token;sessionStorage.setItem('hs_admin_token',token);show();
 }
 function logout(){token='';sessionStorage.removeItem('hs_admin_token');location.reload()}
 async function show(){
- document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';
- const r=await api('/rest/v1/products?select=*&order=id');items=await r.json();render();
+ $('login').style.display='none';$('panel').style.display='block';
+ await loadProducts();
  const ro=await api('/rest/v1/orders?select=*&order=id.desc');const orders=await ro.json();
- document.getElementById('ocount').textContent=Array.isArray(orders)?orders.length:0;
- document.getElementById('orders').innerHTML=(Array.isArray(orders)&&orders.length)?orders.map(o=>`<p><b>${o.ref||o.id}</b> — ${o.customer_name||''} ${o.phone||''} — Rs ${o.total||0} — ${o.status||'new'}</p>`).join(''):'Abhi koi order nahi.';
+ $('ocount').textContent=Array.isArray(orders)?orders.length:0;
+ $('orders').innerHTML=(Array.isArray(orders)&&orders.length)?orders.map(o=>`<p><b>${o.ref||o.id}</b> — ${o.customer_name||''} ${o.phone||''} — Rs ${o.total||0} — ${o.status||'new'}</p>`).join(''):'Abhi koi order nahi.';
+}
+async function loadProducts(){
+ const r=await api('/rest/v1/products?select=*&order=id');items=await r.json();
+ if(!Array.isArray(items))items=[];
+ render();
 }
 function render(){
- const q=(document.getElementById('q').value||'').toLowerCase();
- document.getElementById('count').textContent=items.length;
- document.getElementById('rows').innerHTML=items.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<tr><td>${p.id}</td><td>${p.name}</td><td>${p.cat}</td><td><input type="number" id="price-${p.id}" value="${p.price}"></td><td><input type="number" id="old-${p.id}" value="${p.old||''}"></td><td><button class="gold" onclick="saveP(${p.id})">Save</button></td></tr>`).join('')||'<tr><td colspan="6">Koi product nahi mila. Pehle seed SQL run karein.</td></tr>';
+ const q=($('q').value||'').toLowerCase();
+ $('count').textContent=items.length;
+ $('rows').innerHTML=items.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<tr>
+ <td>${p.img?`<img src="${p.img}" alt="">`:'—'}</td>
+ <td><b>${p.name}</b><br><small>${p.sub||''}</small></td>
+ <td>${p.cat}</td><td>Rs ${Number(p.price).toLocaleString()}</td>
+ <td>${p.active===false?'<span class="hidden-badge">Hidden</span>':'<span class="ok">Live</span>'}</td>
+ <td><button class="gold" onclick="editP(${p.id})">Edit</button>
+ <button class="grey" onclick="toggleP(${p.id})">${p.active===false?'Show':'Hide'}</button>
+ <button class="red" onclick="deleteP(${p.id})">Delete</button></td></tr>`).join('')
+ ||'<tr><td colspan="6">Koi product nahi hai. Upar se naya product add karein.</td></tr>';
 }
-async function saveP(id){
- const price=Number(document.getElementById('price-'+id).value),old=Number(document.getElementById('old-'+id).value)||null;
- const r=await api('/rest/v1/products?id=eq.'+id,{method:'PATCH',body:JSON.stringify({price,old})});
- const m=document.getElementById('msg');
- if(r.ok){m.className='ok';m.textContent='Save ho gaya — website par update ho gaya hai.';const p=items.find(x=>x.id===id);p.price=price;p.old=old}
+function splitList(v){return v.split(',').map(s=>s.trim()).filter(Boolean)}
+async function uploadPhoto(file){
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+ const path='p-'+Date.now()+'.'+ext;
+ const r=await fetch(SB_URL+'/storage/v1/object/product-images/'+path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+token,'Content-Type':file.type||'image/jpeg','x-upsert':'true'},body:file});
+ if(!r.ok)throw new Error('photo');
+ return SB_URL+'/storage/v1/object/public/product-images/'+path;
+}
+async function saveProduct(){
+ const m=$('msg');m.className='';m.textContent='Save ho raha hai...';
+ const name=$('f-name').value.trim(),price=Number($('f-price').value);
+ if(!name||!price){m.className='err';m.textContent='Product name aur price lazmi hai.';return}
+ let img=$('f-img').value.trim();
+ const file=$('f-photo').files[0];
+ if(file){try{img=await uploadPhoto(file)}catch(e){m.className='err';m.textContent='Photo upload nahi hui. Pehle storage wali SQL run karein, ya photo ka link (URL) likh dein.';return}}
+ const body={name,cat:$('f-cat').value,sub:$('f-sub').value.trim()||null,price,old:Number($('f-old').value)||null,tag:$('f-tag').value||null,img:img||null,sizes:splitList($('f-sizes').value),colors:splitList($('f-colors').value),fabric:$('f-fabric').value.trim()||null,descr:$('f-desc').value.trim()||null,active:true};
+ const id=$('f-id').value;
+ let r;
+ if(id){r=await api('/rest/v1/products?id=eq.'+id,{method:'PATCH',body:JSON.stringify(body)})}
+ else{body.id=items.length?Math.max(...items.map(p=>p.id))+1:1;r=await api('/rest/v1/products',{method:'POST',body:JSON.stringify(body)})}
+ if(r.ok){m.className='ok';m.textContent=id?'Product update ho gaya — website par live hai.':'Naya product add ho gaya — website par live hai!';resetForm();await loadProducts()}
  else{m.className='err';m.textContent='Save nahi hua. Dobara login karke try karein.'}
+}
+function editP(id){
+ const p=items.find(x=>x.id===id);if(!p)return;
+ $('f-id').value=p.id;$('f-name').value=p.name;$('f-cat').value=p.cat;$('f-sub').value=p.sub||'';
+ $('f-price').value=p.price;$('f-old').value=p.old||'';$('f-tag').value=p.tag||'';
+ $('f-sizes').value=(p.sizes||[]).join(', ');$('f-colors').value=(p.colors||[]).join(', ');
+ $('f-fabric').value=p.fabric||'';$('f-img').value=p.img||'';$('f-desc').value=p.descr||'';
+ $('imgPreview').innerHTML=p.img?`<img src="${p.img}" style="width:90px;height:90px;object-fit:cover;border-radius:10px">`:'';
+ $('formTitle').textContent='Product Edit Karein — '+p.name;
+ $('saveBtn').textContent='Update Karo — Website Par Live';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetForm(){
+ ['f-id','f-name','f-sub','f-price','f-old','f-sizes','f-colors','f-fabric','f-img','f-desc'].forEach(i=>$(i).value='');
+ $('f-cat').value='bedding';$('f-tag').value='';$('f-photo').value='';$('imgPreview').innerHTML='';
+ $('formTitle').textContent='Naya Product Add Karein';
+ $('saveBtn').textContent='Product Add Karo — Website Par Live';
+}
+async function toggleP(id){
+ const p=items.find(x=>x.id===id);
+ const r=await api('/rest/v1/products?id=eq.'+id,{method:'PATCH',body:JSON.stringify({active:p.active===false})});
+ if(r.ok)await loadProducts();
+}
+async function deleteP(id){
+ const p=items.find(x=>x.id===id);
+ if(!confirm('Ye product hamesha ke liye delete kar dein?\n'+p.name))return;
+ const r=await api('/rest/v1/products?id=eq.'+id,{method:'DELETE'});
+ if(r.ok)await loadProducts();
 }
 if(token)show();
 </script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS Collection — Admin Panel</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#faf6ee;color:#241d14}
+header{background:#171310;color:#e8cf9f;padding:16px 20px;display:flex;align-items:center;gap:14px}
+header img{height:52px;background:#fff;border-radius:8px;padding:4px}header h1{font-size:20px;margin:0}header p{margin:2px 0 0;color:#cbbd9d;font-size:13px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:18px;margin-bottom:16px}
+input,select{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%}
+button{background:#171310;color:#e8cf9f;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+button.gold{background:#b08d57;color:#fff}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #eee;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:16px}.stat b{font-size:26px;display:block}
+.note{background:#fff8e6;border:1px solid #e8cf9f;padding:12px;border-radius:10px;font-size:14px}
+#panel{display:none}
+</style></head><body>
+<header><img src="img/logo.png" alt="HS Collection"><div><h1>HS Collection — Admin Panel</h1><p>Products, prices aur store settings</p></div></header>
+<div class="wrap">
+<div class="card" id="login"><h2>Admin Login</h2><p>Password likh kar panel kholein.</p>
+<input type="password" id="pw" placeholder="Password"><br><br><button class="gold" onclick="login()">Login</button>
+<p id="err" style="color:#b00020"></p></div>
+<div id="panel">
+<div class="stats"><div class="stat"><b id="count">0</b>Products</div><div class="stat"><b>5</b>Categories</div><div class="stat"><b>0321 9668270</b>WhatsApp Orders</div><div class="stat"><b>Live</b>hscollection.dpdns.org</div></div><br>
+<div class="note"><b>Note:</b> Ye panel abhi products dekhne aur prices edit karke file download karne ke liye hai. Asal live changes ke liye owner ka database (Supabase) connect karna hoga — us ke baad yahan ki changes seedha website par ayengi. Edit karke "Download Updated Products" dabayein aur file bhej dein, main live kar dunga.</div><br>
+<div class="card"><h2>Products</h2><input id="q" placeholder="Search product..." oninput="render()"><br><br>
+<div style="overflow:auto"><table><thead><tr><th>#</th><th>Product</th><th>Category</th><th>Price (Rs)</th><th>Old Price</th></tr></thead><tbody id="rows"></tbody></table></div><br>
+<button class="gold" onclick="download()">Download Updated Products</button>
+<button onclick="location.href='index.html'">Website Dekhein</button></div>
+</div></div>
+<script>
+const PRODUCTS=[
+{id:1,name:'Luxury Cotton Bedsheet Set — Ivory Gold',cat:'bedding',sub:'Bedsheets',price:3499,old:4999,tag:'Best Seller',img:'img/cat-bedding.jpg',sizes:['Single','Double','King'],colors:['Ivory','Beige','White'],fabric:'100% Cotton, 300 TC',desc:'Soft breathable cotton bedsheet with 2 pillow covers. Elegant gold border, fade-resistant colours.'},
+{id:2,name:'Premium Comforter Set 7-Piece — Beige',cat:'bedding',sub:'Comforter Sets',price:8999,old:12999,tag:'Trending',sizes:['Double','King'],colors:['Beige','Cream','Grey'],fabric:'Microfiber fill, cotton cover',desc:'Complete 7-piece comforter set with quilted stitching for cozy winter nights.'},
+{id:3,name:'Embroidered Quilt Cover — Soft Gold',cat:'bedding',sub:'Quilt Covers',price:4299,old:5999,sizes:['Double','King'],colors:['Soft Gold','Cream'],fabric:'Cotton satin',desc:'Delicate embroidery on smooth cotton satin. Hidden zipper, easy to wash.'},
+{id:4,name:'Velvet Blanket — Warm Beige',cat:'bedding',sub:'Blankets',price:2799,old:3999,tag:'New Arrival',sizes:['Single','Double'],colors:['Beige','Maroon','Navy'],fabric:'Premium velvet fleece',desc:'Thick, warm and feather-soft velvet blanket for winter comfort.'},
+{id:5,name:'Luxury Pret 3-Piece — Cream Gold Embroidered',cat:'women',sub:'Luxury Pret',price:7499,old:10999,tag:'Best Seller',img:'img/cat-women.jpg',sizes:['S','M','L','XL'],colors:['Cream','Beige','Black'],fabric:'Chiffon shirt, raw silk trouser',desc:'Hand-finished gold embroidery on premium chiffon with dupatta. Ready to wear.'},
+{id:6,name:'Unstitched 3-Piece Suit — Lawn Collection',cat:'women',sub:'Unstitched Suits',price:3999,old:5499,sizes:['Unstitched'],colors:['Pink','Mint','Sky Blue','Lemon'],fabric:'Premium lawn, chiffon dupatta',desc:'Digital printed lawn 3-piece with embroidered neckline and chiffon dupatta.'},
+{id:7,name:'Formal Stitched Dress — Black Elegance',cat:'women',sub:'Formal Wear',price:6499,old:8999,tag:'Trending',sizes:['S','M','L'],colors:['Black','Maroon'],fabric:'Raw silk with organza dupatta',desc:'Elegant formal dress with subtle gold work, perfect for evening occasions.'},
+{id:8,name:'Casual 2-Piece Co-ord — Sand',cat:'women',sub:'2-Piece Suits',price:3299,old:4499,sizes:['S','M','L','XL'],colors:['Sand','Olive','White'],fabric:'Cotton cambric',desc:'Everyday comfort co-ord set in breathable cambric cotton.'},
+{id:9,name:'Premium Kurta — Black with Gold Embroidery',cat:'men',sub:'Kurtas',price:4499,old:6499,tag:'Best Seller',img:'img/cat-men.jpg',sizes:['S','M','L','XL'],colors:['Black','White','Navy'],fabric:'Wash & wear premium',desc:'Classic black kurta with fine gold embroidery on collar and placket.'},
+{id:10,name:'Shalwar Kameez — Classic White',cat:'men',sub:'Shalwar Kameez',price:3999,old:5499,sizes:['S','M','L','XL'],colors:['White','Cream','Grey'],fabric:'Cotton satin',desc:'Timeless white shalwar kameez, tailored fit with premium stitching.'},
+{id:11,name:'Unstitched Fabric — Premium Wash & Wear',cat:'men',sub:'Unstitched Fabric',price:2999,old:3999,sizes:['4.5 Meter'],colors:['Charcoal','Brown','Blue'],fabric:'Wash & wear, wrinkle-free',desc:'4.5 meter premium fabric, enough for complete shalwar kameez suit.'},
+{id:12,name:'Formal Shirt & Trouser Set',cat:'men',sub:'Shirts and Trousers',price:4999,old:6999,sizes:['M','L','XL'],colors:['White','Light Blue'],fabric:'Cotton poplin shirt, twill trouser',desc:'Office-ready formal set with slim-fit shirt and tailored trouser.'},
+{id:13,name:'Oversized Hoodie — Beige',cat:'unisex',sub:'Hoodies',price:2799,old:3999,tag:'Trending',sizes:['S','M','L','XL'],colors:['Beige','Black','Grey'],fabric:'Fleece, 320 GSM',desc:'Cozy oversized fleece hoodie with kangaroo pocket. For him and her.'},
+{id:14,name:'Essential T-Shirt Pack of 2',cat:'unisex',sub:'T-Shirts',price:1799,old:2499,sizes:['S','M','L','XL'],colors:['White+Black','Beige+Olive'],fabric:'100% Cotton jersey',desc:'Two premium cotton tees, pre-shrunk and bio-washed for softness.'},
+{id:15,name:'Tracksuit Set — Charcoal',cat:'unisex',sub:'Tracksuits',price:4499,old:6299,tag:'New Arrival',sizes:['M','L','XL'],colors:['Charcoal','Navy'],fabric:'Polyester fleece',desc:'Complete tracksuit with zip jacket and jogger trouser.'},
+{id:16,name:'Matching Outfit Set — Cream',cat:'unisex',sub:'Matching Outfits',price:5499,old:7499,sizes:['M','L'],colors:['Cream','Black'],fabric:'Cotton fleece',desc:'Matching couple/family outfit set in soft cream fleece.'},
+{id:17,name:'Girls Party Dress — Golden Frill',cat:'kids',sub:'Kids Dresses',price:3299,old:4599,tag:'Best Seller',sizes:['2-3Y','4-5Y','6-7Y','8-9Y'],colors:['Golden','Pink'],fabric:'Net with satin lining',desc:'Twirl-ready party dress with golden frills and soft inner lining.'},
+{id:18,name:'Boys Kurta Shalwar — White',cat:'kids',sub:'Kids Suits',price:2499,old:3499,sizes:['2-3Y','4-5Y','6-7Y','8-10Y'],colors:['White','Cream','Sky Blue'],fabric:'Cotton',desc:'Classic boys kurta shalwar with embroidered collar, Eid ready.'},
+{id:19,name:'Baby Clothing Set 5-Piece',cat:'kids',sub:'Baby Clothing',price:1999,old:2799,sizes:['0-6M','6-12M','12-18M'],colors:['Cream','Pink','Blue'],fabric:'Organic cotton',desc:'Gentle 5-piece baby set — rompers, cap, mittens and bib.'},
+{id:20,name:'Kids Nightwear — Soft Cotton',cat:'kids',sub:'Kids Nightwear',price:1499,old:2099,tag:'New Arrival',sizes:['3-4Y','5-6Y','7-8Y'],colors:['Beige','Mint'],fabric:'Soft cotton jersey',desc:'Breathable cotton night suit for comfortable sleep.'}
+];
+let items=JSON.parse(localStorage.getItem('hs_admin_products')||'null')||PRODUCTS;
+function login(){if(document.getElementById('pw').value==='hsadmin2026'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';render()}else document.getElementById('err').textContent='Password ghalat hai.'}
+function render(){const q=(document.getElementById('q').value||'').toLowerCase();
+document.getElementById('count').textContent=items.length;
+document.getElementById('rows').innerHTML=items.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<tr><td>${p.id}</td><td>${p.name}</td><td>${p.cat}</td><td><input type="number" value="${p.price}" onchange="setP(${p.id},'price',this.value)"></td><td><input type="number" value="${p.old||''}" onchange="setP(${p.id},'old',this.value)"></td></tr>`).join('')}
+function setP(id,k,v){const p=items.find(x=>x.id===id);p[k]=Number(v);localStorage.setItem('hs_admin_products',JSON.stringify(items))}
+function download(){const b=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hs-products-updated.json';a.click()}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+</script></body></html>

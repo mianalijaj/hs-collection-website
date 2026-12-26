@@ -358,7 +358,7 @@ const CATS={
  unisex:{name:'Unisex',title:'Unisex Collection',grad:'linear-gradient(150deg,#3a3129,#8a6d3f)',subs:['T-Shirts','Hoodies','Sweatshirts','Tracksuits','Casual Wear','Matching Outfits']},
  kids:{name:'Kids',title:'Kids Collection',grad:'linear-gradient(150deg,#c9a45c,#e8cf9f)',subs:['Boys Clothing','Girls Clothing','Baby Clothing','Kids Dresses','Kids Suits','Casual Wear','Party Wear','Kids Nightwear']}
 };
-const PRODUCTS=[
+let PRODUCTS=[
 {id:1,name:'Luxury Cotton Bedsheet Set — Ivory Gold',cat:'bedding',sub:'Bedsheets',price:3499,old:4999,tag:'Best Seller',img:'img/cat-bedding.jpg',sizes:['Single','Double','King'],colors:['Ivory','Beige','White'],fabric:'100% Cotton, 300 TC',desc:'Soft breathable cotton bedsheet with 2 pillow covers. Elegant gold border, fade-resistant colours.'},
 {id:2,name:'Premium Comforter Set 7-Piece — Beige',cat:'bedding',sub:'Comforter Sets',price:8999,old:12999,tag:'Trending',sizes:['Double','King'],colors:['Beige','Cream','Grey'],fabric:'Microfiber fill, cotton cover',desc:'Complete 7-piece comforter set with quilted stitching for cozy winter nights.'},
 {id:3,name:'Embroidered Quilt Cover — Soft Gold',cat:'bedding',sub:'Quilt Covers',price:4299,old:5999,sizes:['Double','King'],colors:['Soft Gold','Cream'],fabric:'Cotton satin',desc:'Delicate embroidery on smooth cotton satin. Hidden zipper, easy to wash.'},
@@ -524,10 +524,24 @@ shipping:['Shipping & Return Policy','<ul><li>Pakistan-wide delivery in 3–5 wo
 privacy:['Privacy Policy','<p>HS Collection aap ki maloomat (naam, phone, address) sirf order delivery aur customer support ke liye istemal karta hai. Aap ka data kisi third party ko farokht nahi kiya jata.</p><p>Order WhatsApp ke zariye confirm hota hai; payment details bhi WhatsApp par share ki jati hain. Kisi sawal ke liye WhatsApp 0321 9668270 par rabta karein.</p>']
 };
 function openPage(k){const[title,body]=PAGES[k];$('sheet').innerHTML=`<button class="x" onclick="closeModal()">×</button><div class="pad"><h2>${title}</h2>${body}</div>`;$('modal').classList.add('open');document.body.style.overflow='hidden'}
+
+const SB_URL='https://lydxtiigenrrtzvklape.supabase.co';
+const SB_KEY='sb_publishable_E9gm_NUoWQZ-IebwS36T5A_7DAygfJd';
+async function loadDbProducts(){
+ try{
+  const r=await fetch(SB_URL+'/rest/v1/products?select=*&active=eq.true&order=id',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+  if(!r.ok)return;
+  const rows=await r.json();
+  if(Array.isArray(rows)&&rows.length){
+   PRODUCTS=rows.map(x=>({id:x.id,name:x.name,cat:x.cat,sub:x.sub,price:x.price,old:x.old,tag:x.tag,img:x.img,sizes:x.sizes||[],colors:x.colors||[],fabric:x.fabric,desc:x.descr}));
+   buildCats();render();
+  }
+ }catch(e){}
+}
 window.addEventListener('scroll',()=>{$('hdr').classList.toggle('scrolled',window.scrollY>40)},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer()}});
 $('yr').textContent=new Date().getFullYear();
-buildCats();render();badges();
+buildCats();render();badges();loadDbProducts();
 </script>
 </body>
 </html>
